@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BioSync | Smart Compost Intelligence System</title>
+    <meta
+      name="description"
+      content="BioSync is a futuristic smart compost intelligence platform with AI-driven optimization and simulated IoT insights."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+    <script type="module" src="js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-a"></div>
+    <div class="bg-orb bg-orb-b"></div>
+    <div class="bg-grid"></div>
+
+    <header class="topbar glass">
+      <div class="brand-block">
+        <div class="logo-glow">B</div>
+        <div>
+          <h1>BioSync</h1>
+          <p>Smart Compost Intelligence System</p>
+        </div>
+      </div>
+      <div class="live-pill">
+        <span class="pulse"></span>
+        Simulated IoT Stream Live
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel glass dashboard-panel">
+        <div class="section-head">
+          <h2>Live Smart Dashboard</h2>
+          <p>Environmental telemetry, compost stage tracking, and live optimization score.</p>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card">
+            <h3>Temperature</h3>
+            <p class="metric-value"><span id="temp-value">--</span> <small>°C</small></p>
+            <p class="metric-caption" id="temp-trend">Calibrating sensor feed...</p>
+          </article>
+          <article class="metric-card">
+            <h3>Humidity</h3>
+            <p class="metric-value"><span id="humidity-value">--</span> <small>%</small></p>
+            <p class="metric-caption" id="humidity-trend">Calibrating sensor feed...</p>
+          </article>
+          <article class="metric-card">
+            <h3>PM2.5</h3>
+            <p class="metric-value"><span id="pm-value">--</span> <small>ug/m3</small></p>
+            <p class="metric-caption" id="pm-trend">Calibrating sensor feed...</p>
+          </article>
+          <article class="metric-card highlight-card">
+            <h3>Compost Health Score</h3>
+            <p class="metric-value"><span id="health-score">--</span> <small>/100</small></p>
+            <div class="progress-ring" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="48" class="ring-bg"></circle>
+                <circle cx="60" cy="60" r="48" class="ring-fg" id="health-ring"></circle>
+              </svg>
+            </div>
+          </article>
+        </div>
+
+        <div class="status-row">
+          <div class="status-card">
+            <h3>Compost State</h3>
+            <p id="compost-stage" class="stage-chip">Initializing</p>
+          </div>
+          <div class="status-card">
+            <h3>Predictive Timeline</h3>
+            <p id="days-remaining">Estimating...</p>
+          </div>
+          <div class="status-card">
+            <h3>Efficiency Score</h3>
+            <p id="efficiency-score">--</p>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <article class="chart-card">
+            <h3>Environmental Dynamics</h3>
+            <canvas id="sensor-chart"></canvas>
+          </article>
+          <article class="chart-card">
+            <h3>Compost Stage Progress</h3>
+            <div id="timeline" class="timeline"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel glass assistant-panel">
+        <div class="section-head">
+          <h2>AI Compost Assistant</h2>
+          <p>Goal-aware optimization with crop-specific compost intelligence.</p>
+        </div>
+
+        <form id="assistant-form" class="assistant-form">
+          <label>
+            Desired completion time (days)
+            <input id="desired-days" type="number" min="10" max="120" value="45" required />
+          </label>
+          <label>
+            Waste type
+            <select id="waste-type">
+              <option value="kitchen">Kitchen</option>
+              <option value="garden">Garden</option>
+              <option value="mixed" selected>Mixed</option>
+            </select>
+          </label>
+          <label>
+            Crop selection
+            <select id="crop-selection">
+              <option value="wheat">Wheat</option>
+              <option value="rice">Rice</option>
+              <option value="tomato">Tomato</option>
+              <option value="spinach">Spinach</option>
+              <option value="maize">Maize</option>
+            </select>
+          </label>
+          <button type="submit">Generate AI Plan</button>
+        </form>
+
+        <form id="chat-form" class="chat-form">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Ask BioSync AI about odor control, curing, or nutrient balance..."
+            aria-label="Ask AI"
+          />
+          <button type="submit">Send</button>
+        </form>
+
+        <div class="chat-shell" id="chat-shell" aria-live="polite"></div>
+
+        <div class="crop-intel" id="crop-intel">
+          <h3>Crop Compost Intelligence</h3>
+          <p id="crop-composition"></p>
+          <div class="npk-bars" id="npk-bars"></div>
+          <p id="crop-ingredients"></p>
+        </div>
+      </section>
+
+      <section class="panel glass recommendations-panel">
+        <div class="section-head">
+          <h2>Smart Recommendations Engine</h2>
+          <p>Real-time actions inferred from live environmental behavior.</p>
+        </div>
+        <ul id="recommendations-list" class="recommendations-list"></ul>
+      </section>
+
+      <section class="panel glass bin-panel">
+        <div class="section-head">
+          <h2>3D Compost Bin Simulation</h2>
+          <p>Layered decomposition visualization with dynamic microbial activity.</p>
+        </div>
+        <div class="bin-stage" id="bin-stage">
+          <div class="bin-body" id="bin-body">
+            <div class="layer layer-wet" id="layer-wet">Wet Waste</div>
+            <div class="layer layer-dry" id="layer-dry">Dry Matter</div>
+            <div class="layer layer-microbes" id="layer-microbes">Microbial Bloom</div>
+          </div>
+          <div class="bin-glow"></div>
+        </div>
+      </section>
+
+      <section class="panel glass analytics-panel">
+        <div class="section-head">
+          <h2>Analytics & Gamification</h2>
+          <p>Historical trends, time-savings, and achievement-based sustainability rewards.</p>
+        </div>
+        <div class="analytics-grid">
+          <article>
+            <h3>Time Saved vs Traditional</h3>
+            <p id="time-saved">-- days</p>
+          </article>
+          <article>
+            <h3>Eco Points</h3>
+            <p id="eco-points">0</p>
+          </article>
+          <article>
+            <h3>Achievements</h3>
+            <ul id="achievements" class="achievement-list"></ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
